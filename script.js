@@ -1,14 +1,12 @@
 /* ==========================================================
    Student Dashboard, Part 2 – script.js
-   Sections are in the same order as the three feature branches:
-   1) Theme + name   2) Tasks   3) URL filter + live info
+   Branch: feature/tasks  (Features 1 and 2)
    ========================================================== */
 
 /* ---------- Shared: keys, element helper, safe storage ---------- */
 const THEME_KEY = "student-dashboard:theme";
 const NAME_KEY = "student-dashboard:name";
 const TASKS_KEY = "student-dashboard:tasks";
-const FILTERS = ["all", "pending", "done"];
 
 const byId = (id) => document.getElementById(id);
 
@@ -111,7 +109,6 @@ const taskForm = byId("task-form");
 const taskInput = byId("task-input");
 const taskList = byId("task-list");
 const emptyMsg = byId("empty-msg");
-const filterButtons = document.querySelectorAll("[data-filter]");
 
 // Reads a saved value; gives the fallback if nothing is saved or the text is broken
 function loadJSON(key, fallback) {
@@ -207,83 +204,12 @@ function createTaskItem(task) {
   return item;
 }
 
-/* ==========================================================
-   Feature 3 – Filter in the URL
-   ========================================================== */
-function readFilterFromURL() {
-  const value = new URLSearchParams(location.search).get("filter");
-  return FILTERS.includes(value) ? value : "all"; // missing or invalid -> all
-}
-
-let filter = readFilterFromURL();
-
-function setFilter(next) {
-  filter = next;
-  const params = new URLSearchParams(location.search); // keeps other parameters
-  params.set("filter", next);
-  // replaceState: no reload and no extra Back-button step
-  history.replaceState(null, "", `${location.pathname}?${params}${location.hash}`);
-  renderTasks();
-}
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => setFilter(button.dataset.filter));
-});
-
-function matchesFilter(task) {
-  if (filter === "pending") return !task.done;
-  if (filter === "done") return task.done;
-  return true;
-}
-
+// Draws the whole list on the page
 function renderTasks() {
-  const visible = tasks.filter(matchesFilter);
+  taskList.replaceChildren(...tasks.map(createTaskItem));
 
-  taskList.replaceChildren(...visible.map(createTaskItem));
-
-  if (tasks.length === 0) {
-    emptyMsg.textContent = "No tasks yet.";
-  } else if (visible.length === 0) {
-    emptyMsg.textContent = "No tasks in this view.";
-  } else {
-    emptyMsg.textContent = "";
-  }
-  emptyMsg.hidden = visible.length > 0;
-
-  filterButtons.forEach((button) => {
-    const isActive = button.dataset.filter === filter;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
+  emptyMsg.textContent = tasks.length === 0 ? "No tasks yet." : "";
+  emptyMsg.hidden = tasks.length > 0;
 }
 
 renderTasks();
-
-/* ==========================================================
-   Feature 4 – Live info (clock + offline banner)
-   ========================================================== */
-const clock = byId("clock");
-const offlineBanner = byId("offline-banner");
-
-function tick() {
-  clock.textContent = new Date().toLocaleTimeString();
-}
-
-// The id of the only timer. If the clock is ever started again, the old one is stopped first.
-let clockId = null;
-
-function startClock() {
-  if (clockId !== null) clearInterval(clockId);
-  tick(); // already filled in when the page opens
-  clockId = setInterval(tick, 1000);
-}
-
-startClock();
-
-function showStatus() {
-  offlineBanner.hidden = navigator.onLine;
-}
-
-window.addEventListener("online", showStatus);
-window.addEventListener("offline", showStatus);
-showStatus(); // correct state on first load
