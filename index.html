@@ -26,6 +26,9 @@
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
   </svg>
 
+  <!-- Feature 4: offline banner (hidden while online) -->
+  <div id="offline-banner" class="offline-banner" role="alert" hidden>You are offline. Your changes are still saved on this device.</div>
+
   <div class="app">
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -68,6 +71,51 @@
           </div>
         </div>
       </header>
+
+      <!-- ================= Part 2: student tools ================= -->
+      <section class="student-panel" aria-label="Student tools">
+
+        <!-- Feature 1 (theme + name) and Feature 4 (clock) -->
+        <article class="card profile-card">
+          <h2 id="greeting" class="greeting">Welcome, student!</h2>
+
+          <form id="name-form" class="field" autocomplete="off">
+            <label for="name-input">Your name</label>
+            <div class="inline-form">
+              <input class="control" id="name-input" type="text" maxlength="40">
+              <button class="btn primary" type="submit">Save name</button>
+              <button class="btn" id="forget-btn" type="button">Forget me</button>
+            </div>
+          </form>
+
+          <div class="inline-form">
+            <button id="theme-btn" class="btn" type="button">Switch to dark</button>
+            <p id="clock" class="clock"></p>
+          </div>
+        </article>
+
+        <!-- Feature 2 (tasks) and Feature 3 (filter) -->
+        <article class="card tasks-card">
+          <h2>My tasks</h2>
+
+          <form id="task-form" class="field" autocomplete="off">
+            <label for="task-input">New task</label>
+            <div class="inline-form">
+              <input class="control" id="task-input" type="text">
+              <button class="btn primary" type="submit">Add task</button>
+            </div>
+          </form>
+
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="btn small" type="button" data-filter="all">All</button>
+            <button class="btn small" type="button" data-filter="pending">Pending</button>
+            <button class="btn small" type="button" data-filter="done">Done</button>
+          </div>
+
+          <ul id="task-list" class="task-list"></ul>
+          <p id="empty-msg" class="muted"></p>
+        </article>
+      </section>
 
       <!-- Dashboard grid -->
       <div class="dash">
@@ -180,5 +228,8 @@
       </div>
     </main>
   </div>
+
+  <!-- Linked at the very bottom so every element exists before the script runs -->
+  <script src="script.js"></script>
 </body>
 </html>
