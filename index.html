@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CryptoVault – Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- the(light mode) option -->
+  <input type="checkbox" id="theme" class="toggle-input" aria-label="Toggle light mode">
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3v18M16 7h-6a3 3 0 000 6h4a3 3 0 010 6H8"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="logo">CV</span> CryptoVault</a>
+
+      <nav class="nav-group" aria-label="Main menu">
+        <span class="nav-label">MAIN MENU</span>
+        <a class="nav-link active" href="index.html" aria-current="page"><svg class="i"><use href="#i-grid"/></svg>Dashboard</a>
+        <a class="nav-link" href="#"><svg class="i"><use href="#i-pulse"/></svg>Markets</a>
+        <a class="nav-link" href="#"><svg class="i"><use href="#i-wallet"/></svg>Wallet</a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Account">
+        <span class="nav-label">ACCOUNT</span>
+        <a class="nav-link" href="settings.html"><svg class="i"><use href="#i-gear"/></svg>Settings</a>
+      </nav>
+
+      <div class="side-foot">
+        <label class="foot-row" for="theme">
+          <span class="lbl"><svg class="i"><use href="#i-sun"/></svg><span class="txt">Light Mode</span></span>
+          <span class="switch sw-light"></span>
+        </label>
+        <a class="foot-row logout" href="login.html"><span class="lbl"><svg class="i"><use href="#i-logout"/></svg><span class="txt">Logout</span></span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Top bar -->
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back! Here's your portfolio overview.</p>
+        </div>
+        <div class="tools">
+          <label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="Search..." aria-label="Search"></label>
+          <a class="bell" href="#" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge">3</span></a>
+          <div class="user">
+            <span class="avatar">AM</span>
+            <div><strong>Alex Morgan</strong><small>Pro Trader</small></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard grid -->
+      <div class="dash">
+        <section class="card portfolio" aria-labelledby="h-port">
+          <div class="card-head">
+            <h2 id="h-port">Portfolio<br>Overview</h2>
+            <div class="pills"><span class="on">1D</span><span>1W</span><span>1M</span><span>1Y</span></div>
+          </div>
+          <div class="line">
+            <svg viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Portfolio growth line chart">
+              <defs>
+                <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" style="stop-color:var(--accent);stop-opacity:.45"/>
+                  <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+                </linearGradient>
+              </defs>
+              <polygon points="0,95 50,88 100,70 150,78 200,60 250,66 300,52 300,120 0,120" fill="url(#fill)"/>
+              <polyline points="0,95 50,88 100,70 150,78 200,60 250,66 300,52" fill="none" style="stroke:var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+        </section>
+
+        <section class="card asset" aria-labelledby="h-asset">
+          <div class="card-head">
+            <h2 id="h-asset">Asset<br>Performance</h2>
+            <div class="pills"><span class="on">Week</span><span>Month</span><span>Year</span></div>
+          </div>
+          <div class="bars">
+            <i class="g" style="--h:90%" data-v="+8.2%"></i>
+            <i class="g" style="--h:75%" data-v="+6.4%"></i>
+            <i style="--h:22%" data-v="+2.1%"></i>
+            <i class="g" style="--h:100%" data-v="+12.4%"></i>
+            <i style="--h:42%" data-v="+3.8%"></i>
+            <i style="--h:34%" data-v="+2.9%"></i>
+            <i class="r" style="--h:20%" data-v="-1.2%"></i>
+          </div>
+          <div class="bar-days"><span>BTC</span><span>ETH</span><span>SOL</span><span>BNB</span><span>ADA</span><span>XRP</span><span>DOT</span></div>
+        </section>
+
+        <section class="card btc" aria-labelledby="h-btc">
+          <div class="coin-head"><h2 id="h-btc">BTC/USD</h2><span class="price">$43,256.00</span><span class="chg">+2.34%</span></div>
+          <div class="candles-wrap">
+            <div class="candles" aria-hidden="true">
+              <i class="u" style="--t:30%;--h:40%"></i><i class="d" style="--t:20%;--h:55%"></i><i class="u" style="--t:45%;--h:45%"></i><i class="u" style="--t:15%;--h:50%"></i>
+              <i class="d" style="--t:35%;--h:60%"></i><i class="u" style="--t:40%;--h:40%"></i><i class="d" style="--t:25%;--h:45%"></i><i class="u" style="--t:30%;--h:50%"></i>
+              <i class="u" style="--t:20%;--h:35%"></i><i class="d" style="--t:25%;--h:40%"></i><i class="u" style="--t:15%;--h:45%"></i><i class="u" style="--t:10%;--h:35%"></i>
+              <i class="d" style="--t:5%;--h:45%"></i><i class="u" style="--t:20%;--h:30%"></i>
+            </div>
+          </div>
+        </section>
+
+        <section class="card eth" aria-labelledby="h-eth">
+          <div class="coin-head"><h2 id="h-eth">ETH/USD</h2><span class="price">$2,284.50</span><span class="chg">+1.87%</span></div>
+          <div class="candles-wrap">
+            <div class="candles" aria-hidden="true">
+              <i class="u" style="--t:35%;--h:35%"></i><i class="d" style="--t:25%;--h:50%"></i><i class="u" style="--t:40%;--h:40%"></i><i class="u" style="--t:30%;--h:40%"></i>
+              <i class="u" style="--t:25%;--h:35%"></i><i class="d" style="--t:30%;--h:45%"></i><i class="u" style="--t:20%;--h:50%"></i><i class="d" style="--t:35%;--h:55%"></i>
+              <i class="u" style="--t:25%;--h:35%"></i><i class="u" style="--t:20%;--h:40%"></i><i class="d" style="--t:30%;--h:40%"></i><i class="u" style="--t:15%;--h:45%"></i>
+              <i class="u" style="--t:10%;--h:40%"></i><i class="d" style="--t:20%;--h:45%"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats" aria-label="Statistics">
+          <article class="card stat hero">
+            <span class="ico"><svg class="i"><use href="#i-dollar"/></svg></span>
+            <div><small>Total Balance</small><strong>$84,254.32</strong><em>+12.5% this month</em></div>
+          </article>
+          <article class="card stat">
+            <span class="ico"><svg class="i"><use href="#i-trend"/></svg></span>
+            <div><small>Total Profit</small><strong>$12,847.00</strong><em class="up">+8.2% vs last week</em></div>
+          </article>
+          <article class="card stat">
+            <span class="ico"><svg class="i"><use href="#i-clock"/></svg></span>
+            <div><small>Pending Orders</small><strong>7</strong><em>3 buy, 4 sell</em></div>
+          </article>
+          <article class="card stat">
+            <span class="ico"><svg class="i"><use href="#i-layers"/></svg></span>
+            <div><small>Active Assets</small><strong>12</strong><em>Across 4 wallets</em></div>
+          </article>
+        </section>
+
+        <!-- Additional cards -->
+        <section class="bottom" aria-label="Portfolio details">
+          <article class="card mini">
+            <h2>Asset Allocation</h2>
+            <div class="donut" role="img" aria-label="Allocation donut chart"></div>
+            <ul class="legend">
+              <li style="--c:var(--accent)"><span>Bitcoin</span>45%</li>
+              <li style="--c:var(--green)"><span>Ethereum</span>27%</li>
+              <li style="--c:#5f7fa3"><span>Altcoins</span>18%</li>
+              <li style="--c:#777"><span>Stable</span>10%</li>
+            </ul>
+          </article>
+          <article class="card mini">
+            <h2>Portfolio Health</h2>
+            <p class="big">82%</p>
+            <div class="meter" role="img" aria-label="Health 82 percent"><b style="--w:82%"></b></div>
+            <p class="muted">Well diversified. Rebalance suggested in 2 weeks.</p>
+          </article>
+          <article class="card mini">
+            <h2>Risk Level</h2>
+            <p class="big">Medium</p>
+            <div class="risk" role="img" aria-label="Risk 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <p class="muted">Score 3 / 5 based on volatility.</p>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

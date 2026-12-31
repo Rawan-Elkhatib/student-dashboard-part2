@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CryptoVault – Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <input type="checkbox" id="theme" class="toggle-input" aria-label="Toggle light mode">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="logo">CV</span> CryptoVault</a>
+
+      <nav class="nav-group" aria-label="Main menu">
+        <span class="nav-label">MAIN MENU</span>
+        <a class="nav-link" href="index.html"><svg class="i"><use href="#i-grid"/></svg>Dashboard</a>
+        <a class="nav-link" href="#"><svg class="i"><use href="#i-pulse"/></svg>Markets</a>
+        <a class="nav-link" href="#"><svg class="i"><use href="#i-wallet"/></svg>Wallet</a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Account">
+        <span class="nav-label">ACCOUNT</span>
+        <a class="nav-link active" href="settings.html" aria-current="page"><svg class="i"><use href="#i-gear"/></svg>Settings</a>
+      </nav>
+
+      <div class="side-foot">
+        <label class="foot-row" for="theme">
+          <span class="lbl"><svg class="i"><use href="#i-sun"/></svg><span class="txt">Light Mode</span></span>
+          <span class="switch sw-light"></span>
+        </label>
+        <a class="foot-row logout" href="login.html"><span class="lbl"><svg class="i"><use href="#i-logout"/></svg><span class="txt">Logout</span></span></a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Settings</h1>
+          <p>Manage your account preferences and security</p>
+        </div>
+        <div class="tools">
+          <label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="Search..." aria-label="Search"></label>
+          <a class="bell" href="#" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge">3</span></a>
+          <div class="user">
+            <span class="avatar">AM</span>
+            <div><strong>Alex Morgan</strong><small>Pro Trader</small></div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Settings sections">
+        <a class="tab" href="#">Profile</a>
+        <a class="tab" href="#">Security</a>
+        <a class="tab" href="#">Notifications</a>
+        <a class="tab active" href="#" aria-current="page">Preferences</a>
+        <a class="tab" href="#">Connected</a>
+      </nav>
+
+      <form class="card settings-card" action="#">
+        <div class="settings-head">
+          <h2>Display Preferences</h2>
+          <p>Customize how the app looks and behaves</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select class="control" id="currency">
+              <option>USD - US Dollar</option><option>EUR - Euro</option><option>GBP - British Pound</option><option>EGP - Egyptian Pound</option><option>JPY - Japanese Yen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="language">Language</label>
+            <select class="control" id="language">
+              <option>English</option><option>العربية</option><option>Français</option><option>Español</option><option>Deutsch</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timezone">Timezone</label>
+            <select class="control" id="timezone">
+              <option>Eastern Time (ET)</option><option>Central Time (CT)</option><option>Pacific Time (PT)</option><option>Greenwich Mean Time (GMT)</option><option>Cairo (EET)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Date Format</label>
+            <select class="control" id="date">
+              <option>MM/DD/YYYY</option><option>DD/MM/YYYY</option><option>YYYY-MM-DD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div><strong>Dark Mode</strong><small>Use dark theme for the interface</small></div>
+          <label for="theme" aria-label="Toggle dark mode"><span class="switch sw-dark"></span></label>
+        </div>
+
+        <div class="toggle-row">
+          <div><strong>Compact View</strong><small>Show more data with smaller elements</small></div>
+          <label>
+            <input type="checkbox" id="compact" class="toggle-input">
+            <span class="switch"></span>
+            <span class="sr-only">Compact view</span>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary">Save Preferences</button>
+          <button type="reset" class="btn">Reset to Default</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
