@@ -317,3 +317,10 @@ input[type="checkbox"].chk { accent-color: var(--accent); width: 16px; height: 1
   .topbar h1 { font-size: 1.5rem; }
 }
 @media (max-width: 380px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 12. Part 2: name, greeting and theme button (feature/theme-and-name) ---------- */
+.student-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.profile-card { display: grid; gap: 16px; align-content: start; }
+.greeting { font-size: 1.3rem; overflow-wrap: anywhere; }
+.inline-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.inline-form .control { flex: 1 1 160px; width: auto; }

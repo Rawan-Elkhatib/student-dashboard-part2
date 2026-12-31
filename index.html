@@ -69,6 +69,28 @@
         </div>
       </header>
 
+      <!-- ================= Part 2: student tools ================= -->
+      <section class="student-panel" aria-label="Student tools">
+
+        <!-- Feature 1: theme + name -->
+        <article class="card profile-card">
+          <h2 id="greeting" class="greeting">Welcome, student!</h2>
+
+          <form id="name-form" class="field" autocomplete="off">
+            <label for="name-input">Your name</label>
+            <div class="inline-form">
+              <input class="control" id="name-input" type="text" maxlength="40">
+              <button class="btn primary" type="submit">Save name</button>
+              <button class="btn" id="forget-btn" type="button">Forget me</button>
+            </div>
+          </form>
+
+          <div class="inline-form">
+            <button id="theme-btn" class="btn" type="button">Switch to dark</button>
+          </div>
+        </article>
+      </section>
+
       <!-- Dashboard grid -->
       <div class="dash">
         <section class="card portfolio" aria-labelledby="h-port">
@@ -180,5 +202,8 @@
       </div>
     </main>
   </div>
+
+  <!-- Linked at the very bottom so every element exists before the script runs -->
+  <script src="script.js"></script>
 </body>
 </html>
